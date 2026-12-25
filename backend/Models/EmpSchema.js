@@ -8,6 +8,11 @@ const employeeSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    salary: {
+      type: Number,
+      required: true,
+      trim: true,
+    },
 
     fname: {
       type: String,

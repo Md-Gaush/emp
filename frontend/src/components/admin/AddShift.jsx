@@ -21,7 +21,7 @@ const AddShift = () => {
 
   const {id} = useParams()
   const isEdit = Boolean(id)
- console.log("id",id)
+ 
   const [shift, setShift] = useState({
     startTime: "",
     endTime: "",
@@ -57,7 +57,6 @@ const AddShift = () => {
       })
       toast.success(res?.data?.message)
       navigate(-1)
-      console.log("yaha active hoga",shift)
     } catch (error) {
       console.log(error)
       toast.error(error?.response?.data?.message)
@@ -70,7 +69,6 @@ const AddShift = () => {
       return
     }
 
-    console.log("Shift Data:", shift)
    
   }
 
@@ -80,7 +78,7 @@ const AddShift = () => {
    const fetchSingleSlot = async()=>{
     try {
        const res = await axios.get(`${TIMESLOT_API}/singleSlot/${id}`)
-        console.log("single slot",res?.data?.data)
+       
         const slot = res?.data?.data
         setShift({
           startTime : slot?.startTime,

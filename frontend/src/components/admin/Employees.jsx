@@ -12,6 +12,7 @@ import axios from 'axios'
 import { EMPLOYEE_API } from '@/utilities/Constant'
 import toast from 'react-hot-toast'
 import { removeEmployee } from '@/redux/EmpSlice'
+import { BsEyeSlash } from "react-icons/bs";
 
 const Employees = () => {
   useGetAllEmployee() 
@@ -76,7 +77,10 @@ const Employees = () => {
 </Badge>
         </TableCell>
         <TableCell className="text-right space-x-2">
-        <FaRegEdit className="inline-block text-xl cursor-pointer text-green-500" 
+        <BsEyeSlash className="inline-block text-xl cursor-pointer text-yellow-500" 
+          onClick={() => navigate(`details/${employee._id}`)}
+        />
+         <FaRegEdit className="inline-block text-xl cursor-pointer text-green-500" 
           onClick={() => navigate(`add-employees/${employee._id}`)}
         />
           <AiTwotoneDelete className="inline-block text-xl cursor-pointer text-red-600" 

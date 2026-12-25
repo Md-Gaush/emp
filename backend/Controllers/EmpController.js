@@ -7,7 +7,9 @@ import { genrateToken } from "../utilities/GenrateToken.js";
 // create employee
 export const createEmp = async(req,res)=>{
     try {
-        const { empId,
+        const { 
+          empId,
+          salary,
             fname,
             lname,
             department,
@@ -90,6 +92,7 @@ export const createEmp = async(req,res)=>{
        // Create new employee
     const employee = await Employee.create({
       empId,
+      salary,
       fname,
       lname,
       department,
@@ -136,18 +139,18 @@ export const loginEmp = async(req,res)=>{
         })
        }
 
-        // ❌ ADMIN EMAIL NOT ALLOWED HERE
-    if (email === "lucky@example.com") {
-      return res.status(401).json({
-        success: false,
-        message: "Please login as Employee"
-      })
-    }
+    
 
      const exitEmp = await Employee.findOne({email}).populate([
       {path:"department"},
       {path:"shift"}
      ])
+     if (exitEmp.active === false) {
+      return res.status(403).json({
+        message: "Your account is inactive. Contact HR.",
+        success: false
+      });
+    }
      if(!exitEmp){
       return res.status(409).json({
         success : false,
@@ -249,6 +252,7 @@ export const updateEmployee = async(req,res)=>{
 
     const {
       empId,
+      salary,
       fname,
       lname,
       department,
@@ -268,6 +272,7 @@ export const updateEmployee = async(req,res)=>{
        // Prepare update object
     const updateData = {
       empId,
+      salary,
       fname,
       lname,
       department,
@@ -466,4 +471,34 @@ return res.status(200).json({
      message:"Internal Server Error"
     }) 
   }
+}
+
+// get single employee for details
+export const getDetailEmp = async(req,res)=>{
+   try {
+     const {id} = req.params;
+     const employee = await Employee.findById(id)
+     .populate([
+      {path:"department"},
+      {path:"shift"}
+     ])
+     if(!employee){
+      return res.status(409).json({
+        message:"Employee Not Found",
+        success:false
+      })
+     };
+     employee.password = undefined
+    
+     return res.status(201).json({
+      success:true,
+      data:employee
+     })
+   } catch (error) {
+    console.log(error)
+    return res.status(500).json({
+     success:false,
+     message:"Internal Server Error"
+    }) 
+   }
 }

@@ -13,7 +13,6 @@ const useGetAllSlot = () => {
             const res = await axios.get(`${TIMESLOT_API }/all`,{
                 withCredentials:true
             })
-            console.log("sab slot hai",res?.data?.data)
             dispatch(setSlots(res?.data?.data))
         } catch (error) {
             console.log(error);

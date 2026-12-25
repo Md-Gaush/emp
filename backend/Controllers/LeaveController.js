@@ -146,3 +146,24 @@ export const updateLeaveStatus = async(req,res)=>{
     })
   }
 }
+
+// find leave date
+export const leaveDate = async(req,res)=>{
+  try {
+    const empId  = req.id;
+    const leave = await Leave.find({
+      employee : empId,
+      status:"accepted",
+    })
+   return res.status(200).json({
+    success:true,
+    leave
+   })
+
+  } catch (error) {
+    return res.status(500).json({
+      message:"Internal Server Error",
+      success:false,
+    })
+  }
+}

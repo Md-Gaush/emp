@@ -16,7 +16,6 @@ const useGetAllDept = () => {
         const res = await axios.get(`${DEPARTMENT_API}/getAllDept`,{
             withCredentials:true
         })
-        console.log("get all dept",res?.data?.data)
        dispatch(setDepartments(res?.data?.data))
       } catch (error) {
       

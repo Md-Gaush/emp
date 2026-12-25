@@ -41,10 +41,10 @@ const ApplyLeaves = () => {
        toast.success(res?.data?.message)
         navigate('/user/leave')
     } catch (error) {
-      console.log("error",error)
-      toast.error(error?.response?.data?.meaasge)
+
+      toast.error(error?.response?.data?.meaasge || "Something is wrong")
     }
-    console.log(inputData,"yahi dekhna hai")
+   
   }
 
   return (

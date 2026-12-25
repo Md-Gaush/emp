@@ -37,7 +37,7 @@ const MyLeave = () => {
       const res = await axios.get(`${LEAVE_API}/myleave`, {
         withCredentials: true,
       });
-      console.log("yahi dekhna hai", res?.data);
+     
       setLeaves(res.data.leaves);
     } catch (error) {
       console.log(error);
@@ -51,7 +51,6 @@ const MyLeave = () => {
     const endDate = new Date(end);
 
     const diffTime = endDate - startDate;
-    // console.log("ye dekho",diffTime)
     const diffDays = diffTime / (1000 * 60 * 60 * 24);
   
     return diffDays + 1; // inclusive
@@ -65,7 +64,6 @@ const MyLeave = () => {
          
       )
       .reduce((total, l) => {
-        console.log("check",calculateDays(l.start, l.end))
         return total + calculateDays(l.start, l.end);
       }, 0);
   };
@@ -93,10 +91,9 @@ const MyLeave = () => {
             <TableBody>
   {Leaves.map((leave) => {
     const usedDays = getUsedLeaveDays(leave.type);
-    // console.log("leave.duration",typeof(leave.duration))
     
     const remaining = leave.duration - usedDays;
-    console.log("remaining",remaining)
+    
 
     return (
       <TableRow key={leave.type}>
@@ -109,7 +106,7 @@ const MyLeave = () => {
         </TableCell>
 
         <TableCell className="text-right">
-         { console.log("yaha",remaining)}
+         
           {remaining }
         </TableCell>
       </TableRow>

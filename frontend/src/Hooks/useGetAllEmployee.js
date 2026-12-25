@@ -14,7 +14,6 @@ const useGetAllEmployee = () => {
                 const res = await axios.get(`${EMPLOYEE_API}/getAllEmployee`,{
                     withCredentials:true
                 })
-                console.log("employee aaiaya hai",res?.data?.data)
                 dispatch(setEmployees(res?.data?.data))
             } catch (error) {
                 console.log(error);

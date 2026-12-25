@@ -22,7 +22,7 @@ const Report = () => {
       const res = await axios.get(`${LEAVE_API}/allLeaves`, {
         withCredentials: true,
       });
-      console.log("All Leaves", res?.data?.data);
+     
       setLeaves(res?.data?.data);
     } catch (error) {
       console.log(error);

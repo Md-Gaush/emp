@@ -4,6 +4,7 @@ import EmpReducer from './EmpSlice'
 import SlotReducer from './TimeSlotSlice'
 import AdminReducer from './AdminSlice'
 import UserReducer from './userSlice'
+import AttendanceSlice from './AttendanceSlice'
 
 import { createRoot } from 'react-dom/client'
 
@@ -29,7 +30,8 @@ const rootReducer = combineReducers({
     employee:EmpReducer,
     slot:SlotReducer,
     admin:AdminReducer,
-    User:UserReducer
+    User:UserReducer,
+    Attendance:AttendanceSlice
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

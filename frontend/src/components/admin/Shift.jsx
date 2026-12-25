@@ -24,7 +24,7 @@ const Shift = () => {
   const deletedShift = async(id)=>{
     try {
       const res = await axios.delete(`${TIMESLOT_API}/delete/${id}`)
-      console.log("deleted shift",res?.data)
+     
       toast.success(res?.data?.message)
       dispatch(removeSlots(id))
     } catch (error) {

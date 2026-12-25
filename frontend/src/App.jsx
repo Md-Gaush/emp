@@ -16,6 +16,9 @@ import UserDashboard from "./components/user/UserDashboard";
 import MonthlyWork from "./components/user/MonthlyWork";
 import ApplyLeaves from "./components/user/ApplyLeaves";
 import MyLeave from "./components/user/MyLeave";
+import AttendanceList from "./components/admin/AttendanceList";
+import DetailEmpolyess from "./components/admin/detailEmpolyess";
+import UserSalarySlip from "./components/user/UserSalarySlip";
 
 
 
@@ -32,7 +35,9 @@ function App() {
        <Route element={<ProtectedUserRoute/>}>
         <Route path="/user" element={<UserLayout />} >
         <Route index element={<UserDashboard/>} />
-        <Route path ='work' element ={<MonthlyWork/>}/>
+        <Route path="work" element={<MonthlyWork />}> </Route>
+        <Route path="download-pdf" element={<UserSalarySlip />} />
+   
         <Route path ='apply' element ={<ApplyLeaves/>}/>
         <Route path ='leave' element ={<MyLeave/>}/>
         </Route>
@@ -45,13 +50,16 @@ function App() {
             <Route path="employees" element={<Employees />} />
             <Route path="employees/add-employees" element={<AddEmployees />} />
             <Route path="employees/add-employees/:id" element={<AddEmployees />} />
+            <Route path="employees/details/:id" element={<DetailEmpolyess />} />
             <Route path="department" element={<Department />} />
             <Route path="department/add-department" element={<AddDepartment />} />
             <Route path="department/add-department/:id" element={<AddDepartment />} />
+            
             <Route path="shift" element={<Shift />} />
             <Route path="shift/add-shift" element={<AddShift />} />
             <Route path="shift/add-shift/:id" element={<AddShift />} />
             <Route path="report" element={<Report />} />
+            <Route path="attendance" element={<AttendanceList />} />
           </Route>
         </Route>
     

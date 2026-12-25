@@ -8,6 +8,8 @@ import empRoute from './Routes/empRoutes.js'
 import timeSlotRoutes from "./Routes/timeSlotRoutes.js";
 import adminRoute from './Routes/admin/AdminRoute.js'
 import leaveRoute from './Routes/leaveRoutes.js'
+import attendanceRoute from './Routes/attendanceRouter.js'
+import salaryRoute from "./Routes/salaryRouter.js"
 
 dotenv.config()
 const app = express()
@@ -26,6 +28,9 @@ app.use('/api/department',deptRoute);
 app.use('/api/employee',empRoute);
 app.use("/api/timeslot", timeSlotRoutes);
 app.use("/api/leave", leaveRoute);
+app.use("/api/attendance",  attendanceRoute );
+app.use("/api/salary",salaryRoute)
+
 // admin middlewares
 app.use('/api/admin',adminRoute)
 

@@ -23,7 +23,6 @@ import { Navigate, useNavigate } from "react-router-dom";
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch()
-  const { admin, isAuthenticated } = useSelector((state) => state.admin);
 
   const [loading, setLoading] = useState(false);
 
@@ -34,11 +33,9 @@ const Login = () => {
 
  
 
-  const changeHandler = (e, type) => {
+  const changeHandler = (e) => {
     const { name, value } = e.target;
-    type === "signup"
-      ? setSignupInput({ ...signupInput, [name]: value })
-      : setLoginInput({ ...loginInput, [name]: value });
+     setLoginInput({ ...loginInput, [name]: value });
   };
 
   // 🔐 LOGIN
@@ -62,7 +59,7 @@ const Login = () => {
         dispatch(setAdmin(res.data.user));
         navigate("/admin", { replace: true });
       } else {
-        dispatch(setUser(res.data.user));
+        dispatch(setUser(res?.data?.user));
         navigate("/user", { replace: true });
       }
       
@@ -103,7 +100,7 @@ const Login = () => {
                   pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
                   required
                   value={loginInput.email}
-                  onChange={(e) => changeHandler(e, "login")}
+                  onChange={(e) => changeHandler(e)}
                 />
                 </div>
 
@@ -115,7 +112,7 @@ const Login = () => {
                   name="password"
                   type='password'
                   value={loginInput.password}
-                  onChange={(e) => changeHandler(e, "login")}
+                  onChange={(e) => changeHandler(e)}
                 />
                 </div>
 

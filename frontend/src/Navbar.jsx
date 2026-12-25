@@ -54,7 +54,7 @@ const Navbar = () => {
       setOpen(false);
       dispatch(setAdmin(res?.data?. data))
     } catch (error) {
-      console.log("yahi error",error)
+   
       toast.error(error?.response?.data?.message || "Update failed");
     }finally{
       setIsLoading(false)

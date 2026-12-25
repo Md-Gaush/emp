@@ -36,6 +36,7 @@ const AddEmployees = () => {
 
   const [empInfo, setEmpInfo] = useState({
     empId: "",
+    salary:"",
     fname: "",
     lname: "",
     department: "",
@@ -85,6 +86,7 @@ const AddEmployees = () => {
     const formData = new FormData();
 
     formData.append("empId", empInfo.empId);
+    formData.append("salary", empInfo.salary);
     formData.append("fname", empInfo.fname);
     formData.append("lname", empInfo.lname);
     formData.append("department", empInfo.department);
@@ -132,7 +134,9 @@ const AddEmployees = () => {
     }
    
   };
-  console.log("yahi data hai", empInfo);
+
+
+
   // get single employee
   useEffect(() => {
     if (!id) return;
@@ -144,6 +148,7 @@ const AddEmployees = () => {
         const emp = res?.data?.data;
         setEmpInfo({
           empId: emp.empId || "",
+          salary:emp.salary || "",
           fname: emp.fname || "",
           lname: emp.lname || "",
           department: emp.department?._id || emp.department || "",
@@ -161,7 +166,6 @@ const AddEmployees = () => {
           active: emp.active ?? true,
         });
 
-        console.log("empoye single", res?.data?.data);
       } catch (error) {
         toast.error("Failed to load department");
       }
@@ -188,7 +192,8 @@ const AddEmployees = () => {
           <form onSubmit={handleEmpInfoSubmit}>
             <div className="flex flex-col space-y-5 mx-3">
 
-              <div className="grid gap-2">
+            <div className="grid grid-cols-2 gap-5 ">
+            <div className="grid gap-2">
                 <Label htmlFor="id">Emp ID</Label>
                 <Input
                   id="id"
@@ -200,6 +205,20 @@ const AddEmployees = () => {
                   onChange={handleEmpInfoChange}
                 />
               </div>
+              <div className="grid gap-2">
+                <Label htmlFor="salary">Salary</Label>
+                <Input
+                  id="salary"
+                  type="number"
+                  placeholder="Enter Salary"
+                  required
+                  name="salary"
+                  value={empInfo.salary}
+                  onChange={handleEmpInfoChange}
+                />
+              </div>
+             </div>
+            
 
               <div className="grid grid-cols-2 gap-5 ">
                 <div className="grid gap-2">
@@ -327,10 +346,26 @@ const AddEmployees = () => {
 
               <div className="grid grid-cols-2 gap-5 ">
                 <div className="grid gap-2">
-                  <Dob empInfo={empInfo} setEmpInfo={setEmpInfo} />
+                 
+                  <Label htmlFor="dob">Date Of Birth</Label>
+                  <Input 
+                  id="dob"
+                   name="dob"
+                  type='date'
+                  value={empInfo.dob}
+                  onChange={handleEmpInfoChange}
+                  />
                 </div>
                 <div className="grid gap-2">
-                  <Doj empInfo={empInfo} setEmpInfo={setEmpInfo} />
+                  {/* <Doj empInfo={empInfo} setEmpInfo={setEmpInfo} /> */}
+                  <Label htmlFor="doj">Date Of Joining</Label>
+                  <Input 
+                  id="doj"
+                   name="doj"
+                  type='date'
+                  value={empInfo.doj}
+                  onChange={handleEmpInfoChange}
+                  />
                 </div>
               </div>
 

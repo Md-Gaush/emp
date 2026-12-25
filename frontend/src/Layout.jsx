@@ -5,10 +5,12 @@ import Sidebar from "./Sidebar"
 import useGetAllDept from "./Hooks/UseGetAllDept"
 import useGetAllEmployee from "./Hooks/useGetAllEmployee"
 import useGetAllSlot from "./Hooks/useGetAllSlot"
+import useGetTodayAttendance from "./Hooks/useGetTodayAttendance"
 const Layout = () => {
   useGetAllDept()
   useGetAllEmployee()
   useGetAllSlot()
+  useGetTodayAttendance()
 
   return (
     <div className="min-h-screen flex flex-col ">

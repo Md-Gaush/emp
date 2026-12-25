@@ -33,7 +33,7 @@ const Department = () => {
   const dispatch = useDispatch();
 
   const { departments } = useSelector((store) => store.department);
-  console.log("yahi wala", departments);
+
   useGetAllDept()
 
   const handleDelete = async (id) => {

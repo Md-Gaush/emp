@@ -120,7 +120,7 @@ const AddDepartment = () => {
                <RadioGroup
                   value={depInfo.active ? "true" : "false"}
                  onValueChange={(value) => {
-                 console.log("radio value:", value); // debug
+                
                 setDepInfo((prev) => ({
                     ...prev,
                  active: value === "true",

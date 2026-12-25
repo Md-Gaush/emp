@@ -14,7 +14,7 @@ const UserNavbar = () => {
     const [isLoading,setIsLoading] = useState(false)
     const [open, setOpen] = useState(false);
     const {user} = useSelector((store)=>store.User)
-    console.log("User Baaba",user)
+    
     const dispatch = useDispatch()
 
   const [inputData, setInputData] = useState({
@@ -32,7 +32,6 @@ const UserNavbar = () => {
       }
       const res = await axios.put(`${EMPLOYEE_API}/employee/update`,formData,{withCredentials:true})
       toast.success(res?.data?.message)
-      console.log("upload image check",res?.data)
       dispatch(setUser(res?.data?.user))
       setOpen(false)
      } catch (error) {
