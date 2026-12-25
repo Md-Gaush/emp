@@ -34,6 +34,10 @@ app.use("/api/salary",salaryRoute)
 // admin middlewares
 app.use('/api/admin',adminRoute)
 
+app.use("/",(req,res)=>{
+    res.send("Backend server is ready")
+})
+
 const port = process.env.port 
 
 app.listen(port,()=>{
