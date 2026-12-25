@@ -38,11 +38,12 @@ app.use("/",(req,res)=>{
     res.send("Backend server is ready")
 })
 
-const port = process.env.port 
+const port = process.env.port || 8080 
 
 app.listen(port,()=>{
-    console.log(`server is running on port ${port}`)
     DbConn()
+    console.log(`server is running on port ${port}`)
+  
 })
 
 
