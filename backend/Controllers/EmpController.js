@@ -129,54 +129,71 @@ export const createEmp = async(req,res)=>{
 }
 
 // login employee
-export const loginEmp = async(req,res)=>{
-   try {
-       const {email,password} = req.body;
-       if(!email || !password){
-        return res.status(409).json({
-          success:false,
+export const loginEmp = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
         message: "All fields are required"
-        })
-       }
-
-    
-
-     const exitEmp = await Employee.findOne({email}).populate([
-      {path:"department"},
-      {path:"shift"}
-     ])
-     if (exitEmp.active === false) {
-      return res.status(403).json({
-        message: "Your account is inactive. Contact HR.",
-        success: false
       });
     }
-     if(!exitEmp){
-      return res.status(409).json({
-        success : false,
-       message: "Invalid email or password"
-      })
-     }
-     const isPasswordMatch = await bcrypt.compare(password,exitEmp.password)
-     if (!isPasswordMatch) {
+
+    const exitEmp = await Employee.findOne({ email }).populate([
+      { path: "department" },
+      { path: "shift" }
+    ]);
+
+    // Employee check
+    if (!exitEmp) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password"
       });
     }
-       // 👉 Remove password before sending response
-       exitEmp.password = undefined;
-    genrateToken(res,exitEmp,`Welcome back ${exitEmp.fname} ${''} ${exitEmp.lname}`)
-    
 
-   } catch (error) {
-    console.log(error)
+    // Active employee check
+    if (exitEmp.active === false) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account is inactive. Contact HR."
+      });
+    }
+
+    // Password check
+    const isPasswordMatch = await bcrypt.compare(
+      password,
+      exitEmp.password
+    );
+
+    if (!isPasswordMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password"
+      });
+    }
+
+    // Remove password
+    exitEmp.password = undefined;
+
+    // Generate token
+    return genrateToken(
+      res,
+      exitEmp,
+      `Welcome back ${exitEmp.fname} ${exitEmp.lname}`
+    );
+
+  } catch (error) {
+    console.log("Employee Login Error:", error);
+
     return res.status(500).json({
-     success:false,
-     message:"Internal Server Error"
-    })
-   }
-}
+      success: false,
+      message: "Internal Server Error"
+    });
+  }
+};
+
 
 // logout employee
 export const logout = async(req,res)=>{
