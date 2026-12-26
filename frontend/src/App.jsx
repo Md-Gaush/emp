@@ -17,7 +17,7 @@ import MonthlyWork from "./components/user/MonthlyWork";
 import ApplyLeaves from "./components/user/ApplyLeaves";
 import MyLeave from "./components/user/MyLeave";
 import AttendanceList from "./components/admin/AttendanceList";
-import DetailEmpolyess from "./components/admin/detailEmpolyess";
+import DetailEmpolyess from "./components/admin/DetailEmpolyess";
 import UserSalarySlip from "./components/user/UserSalarySlip";
 
 
